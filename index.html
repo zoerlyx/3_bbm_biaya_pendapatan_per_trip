@@ -1,0 +1,95 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BBM, biaya, dan pendapatan bersih per trip</title><style>
+:root{color-scheme:light;--bg:#f6f6f3;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e8e8e5;--line:#d6d6d2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--gray:#a3a3a3;--band:rgba(37,125,224,.09);--warn:#fff3df;--warnink:#6b4300;--chip:#efefec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;--line:#3a3a3a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--gray:#777;--band:rgba(51,140,237,.16);--warn:#2b2418;--warnink:#e8c88a;--chip:#262626}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;--line:#3a3a3a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--gray:#777;--band:rgba(51,140,237,.16);--warn:#2b2418;--warnink:#e8c88a;--chip:#262626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+h1{font-size:clamp(21px,3.4vw,28px);line-height:1.2;margin:0 0 8px}
+.dek{color:var(--ink2);margin:0 0 18px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+.card h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+label.chk{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.sq{border-radius:2px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.grid line{stroke:var(--grid)}
+.axt{fill:var(--ink2);font-size:11px}
+.lbl{fill:var(--ink);font-size:12px}
+.hit{fill:transparent}
+.hit:hover,.hit:focus{fill:rgba(128,128,128,.10)}
+.stat{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 12px}
+.stat div{min-width:130px}.stat b{display:block;font-size:22px;line-height:1.2}.stat span{font-size:12px;color:var(--ink2)}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:13px}
+.note ul{margin:6px 0 0;padding-left:18px}.note li{margin:3px 0}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+#tip{position:fixed;display:none;z-index:9;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:300px;line-height:1.45}
+#tip b{display:block;margin-bottom:2px}
+#tip .m{color:var(--ink2)}
+footer{font-size:12px;color:var(--ink2);margin-top:18px}
+footer a{color:inherit}
+.theme{flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cards .c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.cards .c b{display:block;margin-bottom:4px}
+.cards .c ul{margin:0;padding-left:16px}
+.bars .row{display:grid;grid-template-columns:minmax(120px,38%) 1fr 34px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.bars .tr{height:16px;background:var(--grid);border-radius:4px;position:relative}
+.bars .fb{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+@media(max-width:520px){.bars .row{grid-template-columns:1fr 34px}.bars .tr{grid-column:1/3;order:3}}
+</style></head><body><div class="wrap">
+<header><h1>BBM, biaya, dan pendapatan bersih per trip</h1><button id="theme" class="theme" type="button" aria-label="Ganti tema">◐ Tema</button></header><section class="card"><div class="controls"><div class="tabs" id="tabs" role="tablist"></div></div>
+<div class="legend"><span><i style="background:var(--s1)"></i>A · sebelum PLTU</span><span><i style="background:var(--s2)"></i>C · sesudah PLTU</span><span><i style="background:var(--s3)"></i>D · sekarang</span></div><div id="chart"></div>
+<details><summary>Tabel data</summary><div class="tw"><table id="tbl"></table></div></details></section><footer>Sumber: dataset_survey_nelayan.csv (survei Roban Timur, formulir S-1 dan transkrip wawancara, November 2026), setelah pembersihan — lihat dataset_bersih_roban_timur.xlsx.</footer></div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x:x,y:y},a||{}),p);t.textContent=s;return t}
+function nf(n,d){d=d||0;return n.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;const n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:f<=8?8:10;return n*p}
+function fmtRp(v){const a=Math.abs(v),sg=v<0?'−':'';if(a>=1e6){let t=nf(a/1e6,2).replace(/,00$/,'').replace(/(,\d)0$/,'$1');return sg+'Rp'+t+' jt'}return sg+'Rp'+nf(a/1e3)+' rb'}
+const tipEl=document.createElement('div');tipEl.id='tip';document.body.appendChild(tipEl);
+function moveTip(e){const w=tipEl.offsetWidth,h=tipEl.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(x<8)x=8;if(y+h>innerHeight-8)y=e.clientY-h-14;if(y<8)y=8;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function showTip(h,e){tipEl.innerHTML=h;tipEl.style.display='block';moveTip(e)}
+function hideTip(){tipEl.style.display='none'}
+function hover(n,html){const g=()=>typeof html==='function'?html():html;
+ n.addEventListener('mouseenter',e=>showTip(g(),e));n.addEventListener('mousemove',moveTip);n.addEventListener('mouseleave',hideTip);
+ n.addEventListener('click',e=>{showTip(g(),e);clearTimeout(n._t);n._t=setTimeout(hideTip,2500)});
+ n.addEventListener('focus',()=>{const r=n.getBoundingClientRect();showTip(g(),{clientX:r.left+r.width/2,clientY:r.top})});n.addEventListener('blur',hideTip);n.setAttribute('tabindex','0')}
+function onResize(fn){let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fn,100)})}
+function initTheme(){const b=$('#theme');if(!b)return;b.addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'})}
+initTheme();
+
+const DATA=[{"indikator": "BBM per trip (liter)", "satuan": "liter", "rp": false, "series": [{"kode": "R1", "A": {"v": 30.0, "t": null, "lo": null, "hi": null}, "C": {"v": 40.0, "t": null, "lo": null, "hi": null}, "D": {"v": 40.0, "t": null, "lo": null, "hi": null}}, {"kode": "R2", "A": {"v": 35.0, "t": null, "lo": null, "hi": null}, "C": {"v": 40.0, "t": null, "lo": null, "hi": null}, "D": {"v": 40.0, "t": null, "lo": null, "hi": null}}, {"kode": "R3", "A": {"v": 10.0, "t": null, "lo": null, "hi": null}, "C": {"v": 50.0, "t": null, "lo": null, "hi": null}, "D": {"v": 50.0, "t": null, "lo": null, "hi": null}}, {"kode": "R4", "A": {"v": 20.0, "t": null, "lo": null, "hi": null}, "C": {"v": 10.0, "t": null, "lo": null, "hi": null}, "D": {"v": 10.0, "t": null, "lo": null, "hi": null}}, {"kode": "R5", "C": {"v": 15.0, "t": null, "lo": null, "hi": null}, "D": {"v": 15.0, "t": null, "lo": null, "hi": null}}, {"kode": "R6", "A": {"v": 10.0, "t": null, "lo": null, "hi": null}, "C": {"v": 50.0, "t": null, "lo": null, "hi": null}, "D": {"v": 50.0, "t": null, "lo": null, "hi": null}}, {"kode": "R7", "A": {"v": 10.0, "t": null, "lo": null, "hi": null}, "C": {"v": 50.0, "t": null, "lo": null, "hi": null}, "D": {"v": 50.0, "t": null, "lo": null, "hi": null}}]}, {"indikator": "Biaya per trip", "satuan": "Rp", "rp": true, "series": [{"kode": "R1", "A": {"v": 250000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 300000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 300000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R2", "A": {"v": 250000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 300000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 300000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R3", "A": {"v": 100000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 500000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 500000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R4", "A": {"v": 160000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 120000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 120000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R5", "C": {"v": 175000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 175000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R6", "A": {"v": 100000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 500000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 500000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R7", "A": {"v": 100000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 500000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 500000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R9", "D": {"v": 350000.0, "t": "350 rb (cumi); 150 rb (pasang jaring)", "lo": null, "hi": null}}, {"kode": "R10", "A": {"v": 300000.0, "t": "±300 rb", "lo": null, "hi": null}, "C": {"v": 300000.0, "t": "±300 rb", "lo": null, "hi": null}, "D": {"v": 300000.0, "t": "±300 rb", "lo": null, "hi": null}}, {"kode": "R11", "A": {"v": 200000.0, "t": "200 rb per kapal (jarak dekat)", "lo": null, "hi": null}, "C": {"v": 450000.0, "t": "400–500 rb (jarak jauh; 2–4×)", "lo": 400000.0, "hi": 500000.0}}]}, {"indikator": "Pendapatan bersih per trip", "satuan": "Rp", "rp": true, "series": [{"kode": "R1", "A": {"v": 200000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 150000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 150000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R2", "A": {"v": 200000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 150000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 150000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R3", "A": {"v": 900000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 150000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 150000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R4", "A": {"v": 500000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 300000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 300000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R5", "C": {"v": 500000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 500000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R6", "A": {"v": 900000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 150000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 150000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R7", "A": {"v": 900000.0, "t": null, "lo": null, "hi": null}, "C": {"v": 150000.0, "t": null, "lo": null, "hi": null}, "D": {"v": 150000.0, "t": null, "lo": null, "hi": null}}, {"kode": "R8", "A": {"v": 750000.0, "t": "500 rb–1 jt (asumsi ribu Rp)", "lo": 500000.0, "hi": 1000000.0}, "C": {"v": 75000.0, "t": "50–100 rb", "lo": 50000.0, "hi": 100000.0}, "D": {"v": 75000.0, "t": "50–100 rb", "lo": 50000.0, "hi": 100000.0}}]}];
+const PER=[['A','A · sebelum PLTU','--s1'],['C','C · sesudah PLTU','--s2'],['D','D · sekarang','--s3']];let cur=0;
+function fv(mt,v){return mt.rp?fmtRp(v):nf(v,v%1?1:0)+' '+mt.satuan}
+function tabs(){const t=$('#tabs');t.innerHTML='';DATA.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.indikator;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===cur);b.onclick=()=>{cur=i;tabs();draw()};t.appendChild(b)})}
+function tip(s,mt){let h=`<b>${s.kode}</b>`;PER.forEach(([k,l])=>{const x=s[k];h+=`${k}: ${x?(x.t||fv(mt,x.v)):'<span class="m">–</span>'}<br>`});return h}
+function draw(){const mt=DATA[cur],host=$('#chart');host.innerHTML='';const ser=mt.series,W=host.clientWidth||800,rh=30,m={t:8,r:16,b:30,l:44},H=m.t+m.b+ser.length*rh;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':mt.indikator},host);let mx=0;ser.forEach(s=>PER.forEach(([k])=>{const x=s[k];if(x)mx=Math.max(mx,x.v,x.hi||0)}));
+ const xm=niceMax(mx*1.06),xs=v=>m.l+v/xm*(W-m.l-m.r),gr=el('g',{class:'grid'},svg);
+ for(let i=0;i<=5;i++){const v=xm*i/5,x=xs(v);el('line',{x1:x,x2:x,y1:m.t,y2:H-m.b},gr);tx(svg,x,H-m.b+16,mt.rp?(v>=1e6?nf(v/1e6,v%1e6?1:0)+' jt':nf(v/1e3)+' rb'):nf(v,v%1?1:0),{class:'axt','text-anchor':'middle'})}
+ tx(svg,W-m.r,H-2,mt.rp?'Rupiah':mt.satuan,{class:'axt','text-anchor':'end'});
+ ser.forEach((s,i)=>{const y=m.t+i*rh+rh/2;tx(svg,m.l-8,y+4,s.kode,{class:'lbl','text-anchor':'end'});const vs=PER.map(p=>s[p[0]]).filter(Boolean).map(x=>x.v);
+  if(vs.length>1)el('line',{x1:xs(Math.min(...vs)),x2:xs(Math.max(...vs)),y1:y,y2:y,style:'stroke:var(--ink2);stroke-width:2;opacity:.55'},svg);
+  PER.forEach(([k,l,c])=>{const x=s[k];if(x&&x.lo!=null)el('line',{x1:xs(x.lo),x2:xs(x.hi),y1:y,y2:y,style:`stroke:var(${c});stroke-width:6;opacity:.28;stroke-linecap:round`},svg)});
+  PER.forEach(([k,l,c])=>{const x=s[k];if(x)el('circle',{cx:xs(x.v),cy:y,r:6,style:`fill:var(${c});stroke:var(--card);stroke-width:2`},svg)});
+  const h=el('rect',{class:'hit',x:0,y:y-rh/2,width:W,height:rh},svg);hover(h,()=>tip(s,mt))});
+ $('#tbl').innerHTML='<tr><th>Responden</th><th class="n">A</th><th class="n">C</th><th class="n">D</th></tr>'+ser.map(s=>`<tr><td>${s.kode}</td>`+PER.map(([k])=>`<td class="n">${s[k]?(s[k].t||fv(mt,s[k].v)):'–'}</td>`).join('')+'</tr>').join('')}
+tabs();draw();onResize(draw);</script></body></html>
